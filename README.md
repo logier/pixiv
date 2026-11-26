@@ -1,47 +1,39 @@
-# pixiv
+# Pixiv 图床（全量 9099 张）
 
-博客用 Pixiv 图床（GitHub + jsDelivr）。
+个人博客用的图片仓库：Pixiv 图片统一压缩为 **640px 宽 WebP**，共 **9099 张 / 432 MB**，分布在 9 个子仓库中。
 
-- 1000 张精选图，统一压缩为宽 1280 WebP（q75），约 146MB
-- 因 jsDelivr 对单个仓库有 **50MB** 限制，图片分片存放在 4 个仓库：
-  - `logier/pixiv-1`（250 张，31.4MB）
-  - `logier/pixiv-2`（250 张，36.4MB）
-  - `logier/pixiv-3`（250 张，37.5MB）
-  - `logier/pixiv-4`（250 张，40.9MB）
-- 本仓库保存完整索引 `index.json`（含每张图的 `repo` 与 `url`）
-- 原图仍保留在本地 `C:\Users\logie\Downloads\pixiv`，仓库只存压缩后的展示版本
+## 两种访问方式
+
+| 方式 | 地址 | 说明 |
+| --- | --- | --- |
+| GitHub Pages（国内推荐） | `https://logier.github.io/<repo>/img/<file>` | 直连可访问，已验证 |
+| jsDelivr（海外） | `https://cdn.jsdelivr.net/gh/logier/<repo>@main/img/<file>` | 国内访问会被 301 到 raw.githubusercontent.com，可能打不开 |
+
+`<repo>` 为 `pixiv-a1` ~ `pixiv-a5`、`pixiv-1` ~ `pixiv-4`，具体归属见 `index.json` 的 `repo` 字段。
+
+## 示例
+
+```html
+<img src="https://logier.github.io/pixiv-a1/img/100011517_p0.webp" alt="" loading="lazy">
+```
+
+```yaml
+# Hexo front matter
+top_img: https://logier.github.io/pixiv-a1/img/100011517_p0.webp
+cover: https://logier.github.io/pixiv-a1/img/100011517_p0.webp
+cover_type: img
+```
 
 ## 索引
 
-```text
-https://cdn.jsdelivr.net/gh/logier/pixiv@main/index.json
-```
+`index.json`：9099 条，字段 `file / title / author / width / height / bytes / repo / url / pages`。
 
-每条记录字段：`file`、`title`、`author`、`width`、`height`、`bytes`、`repo`、`url`。
-
-## 引用方式
-
-直接用索引里的 `url`，或按分片拼：
-
-```text
-https://cdn.jsdelivr.net/gh/logier/pixiv-1@main/img/<file>
-https://cdn.jsdelivr.net/gh/logier/pixiv-2@main/img/<file>
-https://cdn.jsdelivr.net/gh/logier/pixiv-3@main/img/<file>
-https://cdn.jsdelivr.net/gh/logier/pixiv-4@main/img/<file>
-```
-
-示例：
-
-```html
-<img src="https://cdn.jsdelivr.net/gh/logier/pixiv-1@main/img/114141067_p0.webp" alt="">
-```
-
-```css
-background-image: url("https://cdn.jsdelivr.net/gh/logier/pixiv-3@main/img/107601706_p0.webp");
-```
+- Pages 索引：`https://logier.github.io/pixiv/index.json`
+- jsDelivr 索引：`https://cdn.jsdelivr.net/gh/logier/pixiv@main/index.json`
 
 ## 说明
 
-- 4 个分片仓库都在 50MB 以下，可以直接用 `@main`；更新图片后 jsDelivr 会缓存，刷新缓存可访问 `https://purge.jsdelivr.net/gh/logier/<repo>@main/<path>`。
-- 本仓库自身超过 50MB，图片不通过 jsDelivr 分支路径提供（仅 `index.json` 正常），图片请用分片地址。
-- 图片版权归原作者所有，仅个人博客展示使用。
+- 图片由原图批量压缩（640px、WebP q58），适合网页展示，不适合印刷/大图需求。
+- 移除重复图片 5 张、跳过过小图片；个别非 UTF-8 目录名文件未能读取。
+- jsDelivr 对单个仓库有 50 MB 的包体积限制，所以拆分为 9 个仓库；每个仓库都已开启 GitHub Pages。
+- 图片版权归原作者所有，仅用于个人博客展示，请勿商用。
